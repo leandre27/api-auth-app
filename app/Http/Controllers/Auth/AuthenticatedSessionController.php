@@ -24,6 +24,10 @@ class AuthenticatedSessionController extends Controller
          * @var \App\Models\User
          */
         $user = Auth::user();
+
+        if (! $user) {
+            return response()->json(['message' => 'Invalid credentials'], 401);
+        }
         return response()->json([
             'user' => $user,
             'token' => $user->createToken($request->name)->plainTextToken
